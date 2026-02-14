@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will you be my Valentine, Selin?</title>
+  <style>
+    :root { --bg:#0b0b10; --card:#141423; --txt:#f3f3ff; --muted:#b7b7d6; }
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      background: radial-gradient(1200px 600px at 50% 20%, #2b2b60 0%, var(--bg) 55%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--txt);
+    }
+    .card{
+      width:min(560px, 92vw);
+      background: color-mix(in oklab, var(--card) 92%, black 8%);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:24px 18px 22px;
+      box-shadow: 0 16px 60px rgba(0,0,0,.5);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    h1{ margin:10px 0 10px; font-size: clamp(22px, 4.5vw, 34px); }
+    p{ margin:0 0 16px; color:var(--muted); }
+
+    .gifwrap{
+      position:relative;
+      width:min(300px, 80vw);
+      margin:0 auto 10px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .gifwrap img{
+      width:100%;
+      display:block;
+    }
+
+    .btns{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:6px;}
+    button{
+      border:0; border-radius:14px; padding:12px 18px; font-size:16px;
+      cursor:pointer; transition: transform .08s ease;
+    }
+    button:active{ transform: scale(.98); }
+    .yes{ background: #ff4d7d; color:white; }
+    .no{ background: rgba(255,255,255,.10); color:var(--txt); position:relative; }
+
+    .small{ font-size:12px; opacity:.85; margin-top:12px; color:var(--muted); }
+    .msg{
+      display:none; margin-top:16px; padding:16px;
+      border-radius:16px; background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    /* Herz-Partikel */
+    .heart{
+      position:absolute; width:14px; height:14px;
+      transform: rotate(45deg);
+      background:#ff4d7d;
+      opacity:.85;
+      border-radius:3px;
+      animation: float 2.2s ease-out forwards;
+      pointer-events:none;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.35));
+    }
+    .heart::before, .heart::after{
+      content:""; position:absolute; width:14px; height:14px;
+      border-radius:50%; background:#ff4d7d;
+      top:-7px; left:0;
+    }
+    .heart::after{ left:-7px; top:0; }
+    @keyframes float{
+      from{ transform: translateY(0) rotate(45deg); opacity:.95; }
+      to{ transform: translateY(-160px) rotate(45deg); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- Süßes Herz-GIF -->
+    <div class="gifwrap">
+      <img
+        src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+        alt="Cute hearts"
+        loading="lazy"
+      />
+    </div>
+
+    <h1>Willst du mein Valentine sein, Selin? 💘</h1>
+    <p id="subtitle">Hab dich lieb Askim❤️</p>
+
+    <div class="btns">
+      <button class="yes" id="yesBtn">Ja ❤️</button>
+      <button class="no" id="noBtn">Nein 🫩</button>
+    </div>
+
+    <div class="msg" id="msg">
+      <h2 style="margin:0 0 6px;">Yuhuuu! 🥰</h2>
+      <p style="margin:0;">Dann bist du offiziell mein Askolululu, Selin. 💞</p>
+      <p style="margin:10px 0 0; color:var(--muted);">Schickt dir ein ❤️ zurück: <strong>„JA!! – Batu 💘“</strong></p>
+    </div>
+
+    <div class="small">Made with ❤️ von Batu</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const msg    = document.getElementById("msg");
+    const subtitle = document.getElementById("subtitle");
+
+    function popHearts(count = 20) {
+      const card = document.querySelector(".card");
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.style.left = (Math.random() * 100) + "%";
+        h.style.bottom = "-12px";
+        h.style.animationDelay = (Math.random() * 0.35) + "s";
+        card.appendChild(h);
+        setTimeout(() => h.remove(), 2600);
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      msg.style.display = "block";
+      subtitle.textContent = "YUHUUUU💞";
+      popHearts(24);
+      noBtn.disabled = true;
+      noBtn.style.opacity = 0.5;
+      noBtn.style.cursor = "not-allowed";
+    });
+
+    // "Nein" weicht aus 😏
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    function moveNo() {
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = rect.width - btnRect.width - 20;
+      const maxY = rect.height - btnRect.height - 20;
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+  </script>
+</body>
+</html>
